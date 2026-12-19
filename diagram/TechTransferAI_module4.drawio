@@ -1,0 +1,97 @@
+<mxfile host="Electron">
+  <diagram id="d" name="TechTransferAI_module4.drawio">
+    <mxGraphModel dx="1241" dy="780" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="755" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c11" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;" value="&lt;b style=&#39;font-size:22px&#39;&gt;Module 4 - Deviation &amp; CAPA&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:12px&#39;&gt;Which script uses which data, and how that data was created. Folder: app/backend/modules/module4/&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="1300" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;" value="&lt;b style=&#39;font-size:14px;color:#1f3a5f&#39;&gt;SCRIPTS&lt;/b&gt;" vertex="1">
+          <mxGeometry height="24" width="300" x="40" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;" value="&lt;b style=&#39;font-size:14px;color:#1f3a5f&#39;&gt;DATA FILES / SOURCES&lt;/b&gt;" vertex="1">
+          <mxGeometry height="24" width="470" x="640" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#1f3a5f;strokeColor=#0f1f33;fontColor=#ffffff;" value="&lt;b&gt;router.py&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;API endpoints /api/m4 - takes FEI number + Module 2/3 flags&lt;/span&gt;" vertex="1">
+          <mxGeometry height="64" width="300" x="40" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#1f3a5f;strokeColor=#0f1f33;fontColor=#ffffff;" value="&lt;b&gt;pipeline.py&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Fetches FDA data, scores risk per unit op, builds CAPA list&lt;/span&gt;" vertex="1">
+          <mxGeometry height="64" width="300" x="40" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#1f3a5f;strokeColor=#0f1f33;fontColor=#ffffff;" value="&lt;b&gt;excel_renderer.py&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Writes the CAPA register workbook&lt;/span&gt;" vertex="1">
+          <mxGeometry height="64" width="300" x="40" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#b9e0a5;strokeColor=#4d9900;align=left;" value="&lt;b&gt;FDA Data Dashboard API&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Live public FDA data: 483 citations + inspection classifications (needs FDA_DD_USER / FDA_DD_KEY)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="64" width="470" x="640" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#b9e0a5;strokeColor=#4d9900;align=left;" value="&lt;b&gt;openFDA drug/enforcement API&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Live public FDA recall records (no key)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="64" width="470" x="640" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;" value="&lt;b&gt;data/cfr_to_unit_op.json&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Hand-built map of public 21 CFR clauses → unit ops + categories&lt;/span&gt;" vertex="1">
+          <mxGeometry height="64" width="470" x="640" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#e1d5e7;strokeColor=#9673a6;align=left;" value="&lt;b&gt;data/capa_templates.json&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Hand-written CAPA text templates per category&lt;/span&gt;" vertex="1">
+          <mxGeometry height="64" width="470" x="640" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#ffffff;strokeColor=#666666;align=left;dashed=1;" value="&lt;b&gt;Module 2 / Module 3 flags (JSON)&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Pasted into the form from Module 2 and 3 results&lt;/span&gt;" vertex="1">
+          <mxGeometry height="64" width="470" x="640" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#f5f5f5;strokeColor=#666666;align=left;" value="&lt;b&gt;outputs/CAPA_*.xlsx&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Generated CAPA register workbook&lt;/span&gt;" vertex="1">
+          <mxGeometry height="64" width="470" x="640" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" edge="1" parent="1" source="c14" style="html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;rounded=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="c15" value="calls">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" edge="1" parent="1" source="c15" style="html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;rounded=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="c16" value="results">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" edge="1" parent="1" source="c15" style="html=1;endArrow=classic;endFill=1;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startArrow=classic;startFill=1;" target="c17" value="fetch citations + history">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" edge="1" parent="1" source="c15" style="html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startArrow=classic;startFill=1;" target="c18" value="fetch recalls">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" edge="1" parent="1" source="c15" style="html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startArrow=classic;startFill=1;" target="c19" value="map CFR clauses">
+          <mxGeometry relative="1" x="0.189" y="7" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c28" edge="1" parent="1" source="c15" style="html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startArrow=classic;startFill=1;" target="c20" value="fill templates">
+          <mxGeometry relative="1" x="-0.3723" y="-9" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c29" edge="1" parent="1" source="c14" style="html=1;endArrow=none;endFill=0;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;startArrow=classic;startFill=1;" target="c21" value="receives">
+          <mxGeometry relative="1" x="0.3212" y="2" as="geometry">
+            <mxPoint y="-1" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c30" edge="1" parent="1" source="c16" style="html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="c22" value="writes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;" value="&lt;b&gt;Legend - how the data was created&lt;/b&gt;" vertex="1">
+          <mxGeometry height="20" width="200" x="1180" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#1f3a5f;strokeColor=#0f1f33;fontColor=#ffffff;fontSize=11;" value="Script / template (.py, .j2)" vertex="1">
+          <mxGeometry height="30" width="300" x="1180" y="149" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#b9e0a5;strokeColor=#4d9900;fontSize=11;" value="Fetched live from a public API at run time" vertex="1">
+          <mxGeometry height="40" width="300" x="1180" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#e1d5e7;strokeColor=#9673a6;fontSize=11;" value="Hand-authored by Tech Transfer AI (mapping / template)" vertex="1">
+          <mxGeometry height="40" width="300" x="1180" y="231" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#ffffff;strokeColor=#666666;fontSize=11;dashed=1;" value="User input (upload / form)" vertex="1">
+          <mxGeometry height="40" width="300" x="1180" y="277" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" value="Generated output" vertex="1">
+          <mxGeometry height="40" width="300" x="1180" y="323" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#fffbe6;strokeColor=#b38f00;align=left;verticalAlign=top;fontSize=11;" value="&lt;b&gt;Notes&lt;/b&gt;&lt;ul style=&#39;margin:4px 0 0 0;padding-left:16px;font-size:11px&#39;&gt;&lt;li&gt;No synthetic data: all FDA data is live from public APIs.&lt;/li&gt;&lt;/ul&gt;" vertex="1">
+          <mxGeometry height="70" width="300" x="1180" y="379" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
