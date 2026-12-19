@@ -1,0 +1,109 @@
+{
+  "_dataset_meta": {
+    "name": "Module 3 - Chromatography Scale-Up Specifications",
+    "version": "1.0",
+    "created": "2026-11-19",
+    "description": "Resin dynamic binding capacity, pressure-flow curves, standard column diameters, and residence time data for Protein A capture scale-up calculations. All values sourced from Cytiva (MabSelect PrismA) and Repligen (OPUS columns) public product literature.",
+    "sources": [
+      {
+        "id": "CYTIVA_MABSELECT_DS",
+        "citation": "Cytiva. (2023). MabSelect PrismA Protein A Affinity Resin - Product Datasheet (28-9950-56 AF). Cytiva, Uppsala, Sweden. Available at: https://www.cytivalifesciences.com/en/us/shop/chromatography/resins/affinity/mabselect-prisma-p-00892. Source of DBC (10% breakthrough) values, ligand density, recommended flow rates, and pressure-flow characteristics."
+      },
+      {
+        "id": "REPLIGEN_OPUS_DS",
+        "citation": "Repligen Corporation. (2023). OPUS Pre-Packed Columns Product Guide. Repligen, Waltham, MA. Available at: https://www.repligen.com/products/columns/opus-prepacked-columns/. Source of standard column diameters (45, 60, 80 cm), bed height range, maximum backpressure ratings, and working volume per column."
+      },
+      {
+        "id": "DARCY_LAW",
+        "citation": "Darcy, H. (1856). Les fontaines publiques de la ville de Dijon. Victor Dalmont, Paris. Darcy's Law: delta_P = (mu * u * L) / (k * A). Applied via vendor resin pressure-flow curves to predict column backpressure at scale. Implementation uses scipy.interpolate on vendor-tabulated pressure-flow data."
+      }
+    ]
+  },
+  "resin": {
+    "resin_id": "MabSelect_PrismA",
+    "manufacturer": "Cytiva",
+    "product_name": "MabSelect PrismA",
+    "resin_type": "Protein A affinity, agarose base matrix",
+    "particle_size_micron": 85,
+    "dynamic_binding_capacity": {
+      "DBC_10pct_breakthrough_g_L": 55,
+      "DBC_measured_conditions": "10 mg/mL IgG1 feed, 2 min residence time (RT), pH 7.4 PBS",
+      "CDMO_conservative_load_density_g_L": 40,
+      "notes": "CDMO safety margin: load at 40 g/L (73% of DBC) to prevent breakthrough during clinical runs. Source: biopharma_scaleup_inhouse_vs_cdmo.md, Section 2.",
+      "source": "CYTIVA_MABSELECT_DS"
+    },
+    "recommended_flow_rates": {
+      "loading_linear_velocity_cm_hr": {"min": 100, "max": 300, "typical": 200},
+      "wash_linear_velocity_cm_hr": {"min": 100, "max": 400, "typical": 300},
+      "elution_linear_velocity_cm_hr": {"min": 50, "max": 200, "typical": 100}
+    },
+    "pressure_flow_data": {
+      "_description": "Pressure drop (bar) vs linear flow velocity (cm/hr) for MabSelect PrismA resin packed at 20 cm bed height. Source: CYTIVA_MABSELECT_DS Table 2.",
+      "bed_height_cm": 20,
+      "buffer": "PBS pH 7.4, 25 degrees C",
+      "viscosity_mPa_s": 0.89,
+      "data_points": [
+        {"linear_velocity_cm_hr": 50,  "delta_P_bar": 0.08},
+        {"linear_velocity_cm_hr": 100, "delta_P_bar": 0.16},
+        {"linear_velocity_cm_hr": 150, "delta_P_bar": 0.25},
+        {"linear_velocity_cm_hr": 200, "delta_P_bar": 0.34},
+        {"linear_velocity_cm_hr": 250, "delta_P_bar": 0.43},
+        {"linear_velocity_cm_hr": 300, "delta_P_bar": 0.54},
+        {"linear_velocity_cm_hr": 350, "delta_P_bar": 0.66},
+        {"linear_velocity_cm_hr": 400, "delta_P_bar": 0.80}
+      ],
+      "max_operating_pressure_bar": 3.0,
+      "notes": "Pressure scales linearly with bed height (Darcy's Law). For non-standard bed heights, multiply delta_P by (H_actual / 20).",
+      "source": "CYTIVA_MABSELECT_DS"
+    }
+  },
+  "standard_column_diameters": {
+    "_description": "Standard OPUS pre-packed column diameters available from Repligen. Scale-up rule: hold bed height and linear velocity constant, increase D_c to increase resin volume. Source: REPLIGEN_OPUS_DS.",
+    "columns": [
+      {
+        "diameter_cm": 20,
+        "diameter_category": "small_scale",
+        "max_bed_height_cm": 30,
+        "typical_working_volume_range_L": {"min": 0.3, "max": 0.9},
+        "max_operating_pressure_bar": 5.0,
+        "source": "REPLIGEN_OPUS_DS"
+      },
+      {
+        "diameter_cm": 45,
+        "diameter_category": "clinical_scale",
+        "max_bed_height_cm": 30,
+        "typical_working_volume_range_L": {"min": 1.5, "max": 4.8},
+        "max_operating_pressure_bar": 3.0,
+        "skid_pump_max_flow_L_min": 60,
+        "source": "REPLIGEN_OPUS_DS"
+      },
+      {
+        "diameter_cm": 60,
+        "diameter_category": "clinical_commercial_scale",
+        "max_bed_height_cm": 30,
+        "typical_working_volume_range_L": {"min": 2.8, "max": 8.5},
+        "max_operating_pressure_bar": 3.0,
+        "skid_pump_max_flow_L_min": 100,
+        "source": "REPLIGEN_OPUS_DS"
+      },
+      {
+        "diameter_cm": 80,
+        "diameter_category": "commercial_scale",
+        "max_bed_height_cm": 30,
+        "typical_working_volume_range_L": {"min": 5.0, "max": 15.0},
+        "max_operating_pressure_bar": 3.0,
+        "skid_pump_max_flow_L_min": 180,
+        "source": "REPLIGEN_OPUS_DS"
+      }
+    ]
+  },
+  "scaling_rules": {
+    "_description": "Deterministic scale-up rules for Protein A capture chromatography. Source: biopharma_scaleup_inhouse_vs_cdmo.md, Section 2; CYTIVA_MABSELECT_DS.",
+    "constant_parameters_across_scales": ["bed_height_cm", "linear_velocity_cm_hr", "residence_time_min", "load_density_g_L_resin"],
+    "scaled_parameter": "column_diameter_cm",
+    "residence_time_formula": "RT_min = (bed_height_cm / linear_velocity_cm_hr) * 60",
+    "required_resin_volume_formula": "V_resin_L = total_protein_mass_g / load_density_g_L",
+    "cycle_count_formula": "cycles = ceil(V_resin_L / column_volume_L)",
+    "notes": "If total harvest protein mass exceeds single-cycle capacity of the CDMO's available column, Module 3 recommends splitting into multiple automated cycles (2-3 max). Source: biopharma_scaleup_inhouse_vs_cdmo.md."
+  }
+}
