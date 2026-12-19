@@ -1,0 +1,113 @@
+{
+  "_dataset_meta": {
+    "name": "Module 3 \u2014 TFF Scale-Up Specifications",
+    "version": "1.0",
+    "created": "2026-11-19",
+    "description": "Membrane area increments, cassette specifications, and hydraulic scale-up parameters for Tangential Flow Filtration (UF/DF) unit operations. All values sourced from Merck Millipore (Pellicon) and Pall (Cadence) public product literature.",
+    "sources": [
+      {
+        "id": "MILLIPORE_PELLICON_DS",
+        "citation": "Merck KGaA / MilliporeSigma. (2023). Pellicon 3 Cassette \u2014 Ultrafiltration Module Product Datasheet. Merck, Darmstadt, Germany. Available at: https://www.sigmaaldrich.com/US/en/product/mm/p3c030c01. Source of cassette area increments, MWCO options, channel dimensions, and maximum TMP ratings for Pellicon 3 Biomax PES membranes."
+      },
+      {
+        "id": "PALL_CADENCE_DS",
+        "citation": "Pall Corporation. (2023). Cadence Inline Concentrator (CIC) and Cadence Single-Pass TFF Product Guide. Pall, Port Washington, NY. Available at: https://www.pall.com/en/biopharmaceuticals/tangential-flow-filtration.html. Source of Cadence cassette specifications and crossflow rate guidelines."
+      },
+      {
+        "id": "HAGEN_POISEUILLE",
+        "citation": "Sutera, S.P., Skalak, R. (1993). The history of Poiseuille's law. Annual Review of Fluid Mechanics, 25, 1\u201319. DOI: 10.1146/annurev.fl.25.010193.000245. Hagen-Poiseuille equation: delta_P = (128 * mu * L * Q) / (pi * d^4). Used to compute piping pressure drop for retentate and permeate lines at commercial scale."
+      },
+      {
+        "id": "MILLIPORE_SCALEUP_GUIDE",
+        "citation": "Merck KGaA / MilliporeSigma. (2022). Ultrafiltration Scale-Up Guide for Pellicon Cassettes: Maintaining Constant Load Ratio and Crossflow Rate. Application Note TB1005. Merck, Darmstadt, Germany. Available at: https://www.sigmaaldrich.com/US/en/technical-documents/technical-article/protein-biology/protein-concentration-and-diafiltration/ultrafiltration-scaleup. Source of linear scale-up rules: constant load ratio (L/m2) and constant crossflow per unit area (L/min/m2)."
+      }
+    ]
+  },
+  "membrane_specifications": {
+    "Pellicon_3_Biomax_30kDa_PES": {
+      "manufacturer": "Merck MilliporeSigma",
+      "product_family": "Pellicon 3",
+      "MWCO_kDa": 30,
+      "membrane_material": "Polyethersulfone (PES)",
+      "typical_mAb_application": "UF/DF for mAb (150 kDa) concentration and buffer exchange",
+      "standard_cassette_areas_m2": [
+        0.1,
+        0.5,
+        1.0,
+        2.5
+      ],
+      "cassette_area_note": "Scale up by selecting the number of cassettes to reach required total area in increments of 0.1/0.5/1.0/2.5 m2. Source: MILLIPORE_PELLICON_DS.",
+      "max_TMP_bar": 4.1,
+      "recommended_TMP_range_bar": {
+        "min": 0.3,
+        "max": 2.0
+      },
+      "channel_type": "C (narrow, 0.3 mm height) for concentration; V (wide, 0.86 mm height) for high-viscosity or viscous applications",
+      "source": "MILLIPORE_PELLICON_DS"
+    }
+  },
+  "typical_process_parameters_mAb": {
+    "_description": "Typical TFF operating parameters for mAb UF/DF from published literature and application notes. Used as defaults when client TTP does not specify.",
+    "load_ratio_L_m2": {
+      "typical": 200,
+      "range_min": 100,
+      "range_max": 400,
+      "source": "MILLIPORE_SCALEUP_GUIDE"
+    },
+    "crossflow_rate_L_min_m2": {
+      "typical": 6.0,
+      "range_min": 3.0,
+      "range_max": 10.0,
+      "source": "MILLIPORE_SCALEUP_GUIDE"
+    },
+    "target_flux_LMH": {
+      "typical": 25,
+      "range_min": 10,
+      "range_max": 50,
+      "source": "MILLIPORE_SCALEUP_GUIDE"
+    },
+    "diafiltration_volumes": {
+      "typical": 7,
+      "range_min": 5,
+      "range_max": 10,
+      "units": "diavolumes",
+      "source": "MILLIPORE_SCALEUP_GUIDE"
+    },
+    "concentration_factor": {
+      "typical": 10,
+      "range_min": 5,
+      "range_max": 25,
+      "units": "x fold"
+    },
+    "step_yield_pct": {
+      "typical": 97,
+      "range_min": 92,
+      "range_max": 99
+    }
+  },
+  "scaling_rules": {
+    "_description": "Deterministic scale-up rules for TFF. Source: MILLIPORE_SCALEUP_GUIDE.",
+    "constant_parameters_across_scales": [
+      "load_ratio_L_m2",
+      "crossflow_per_unit_area_L_min_m2",
+      "TMP_bar",
+      "flux_LMH",
+      "diafiltration_volumes"
+    ],
+    "required_area_formula": "A_m2 = harvest_volume_L / load_ratio_L_m2",
+    "cassette_selection": "Round A_m2 up to nearest standard cassette increment. Source: MILLIPORE_PELLICON_DS.",
+    "piping_delta_P_formula": "delta_P_Pa = (128 * mu_Pa_s * L_pipe_m * Q_m3_s) / (pi * d_pipe_m^4)",
+    "notes": "The Hagen-Poiseuille correction for piping pressure drop is applied when skid piping run exceeds 5 m (commercial scale). The calculated delta_P is added to the target TMP to set the retentate control valve setpoint."
+  },
+  "CDMO_skid_specs": {
+    "_description": "Representative CDMO TFF skid specifications for the KrosFlo TFF system (Repligen) used in the Tech Transfer AI demo dataset. Source: cdmo_equipment.json.",
+    "model": "KrosFlo KTF-10 (commercial scale)",
+    "manufacturer": "Repligen",
+    "max_membrane_area_m2": 10,
+    "max_feed_flow_L_min": 100,
+    "retentate_pressure_max_bar": 3.0,
+    "permeate_pressure_max_bar": 1.0,
+    "automated_TMP_control": true,
+    "notes": "KrosFlo KTF-10 commercial TFF skid; supports up to 10 m2 Pellicon cassettes at up to 100 L/min feed flow. Source: Repligen KrosFlo KTF-10 product bulletin (2022)."
+  }
+}
