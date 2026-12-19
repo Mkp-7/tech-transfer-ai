@@ -1,0 +1,89 @@
+{
+  "_dataset_meta": {
+    "name": "Module 3 - Viral Inactivation (Low pH Hold) Parameters",
+    "version": "1.0",
+    "created": "2026-11-19",
+    "description": "Regulatory-mandated parameters for low-pH viral inactivation under ICH Q5A(R2). These are compliance constraints, not ML predictions. Module 3 reads the client's Viral Clearance Report to lock these values and checks CDMO vessel mixing time against the 60-second homogeneity requirement.",
+    "sources": [
+      {
+        "id": "ICH_Q5A_R2",
+        "citation": "International Council for Harmonisation (ICH). (2023). ICH Harmonised Guideline Q5A(R2): Viral Safety Evaluation of Biotechnology Products Derived from Cell Lines of Human or Animal Origin. ICH, Geneva. Available at: https://database.ich.org/sites/default/files/ICH_Q5A(R2)_Guideline_2023_1101.pdf. Defines requirements for viral clearance studies, minimum log-reduction values, and documentation standards."
+      },
+      {
+        "id": "PDA_TR47",
+        "citation": "Parenteral Drug Association (PDA). (2010). Technical Report No. 47: Preparation of Virus Spikes Used for Virus Clearance Studies. PDA, Bethesda, MD. Source of model virus selection rationale (X-MuLV for enveloped, Parvovirus B19 for non-enveloped) used in low-pH viral clearance validation."
+      },
+      {
+        "id": "BIOPROCESS_TOOLS_LOPH",
+        "citation": "BioProcess Tools. (2026). Low pH Viral Inactivation for mAb Manufacturing and ICH Q5A(R2) Validation Strategy. BioProcess Tools Blog. Available at: https://bioprocesstools.com/blog/low-ph-viral-inactivation/. Source of industry-standard pH and hold-time parameters for mAb Protein A eluate viral inactivation."
+      },
+      {
+        "id": "SCALEUP_DOC",
+        "citation": "biopharma_scaleup_inhouse_vs_cdmo.md, Section 3 (Low-pH Hold Vessel). Personal project domain context document. Describes two-bag transfer SOP for CDMO scale and mixing homogeneity verification requirements."
+      }
+    ]
+  },
+  "regulatory_framework": {
+    "governing_guideline": "ICH Q5A(R2) (2023)",
+    "regulatory_requirement": "Physical viral spiking clearance studies are mandatory. AI/ML models cannot replace or substitute for these studies. Source: ICH_Q5A_R2, Section 5.3.",
+    "minimum_LRV_enveloped_virus": {
+      "value_log10": 4.0,
+      "model_virus": "X-MuLV (xenotropic murine leukemia virus) - enveloped retrovirus",
+      "notes": "Low-pH hold is a primary clearance step for enveloped viruses. Must achieve >= 4 log10 reduction validated by spiking study at worst-case conditions.",
+      "source": "ICH_Q5A_R2"
+    },
+    "minimum_LRV_non_enveloped_virus": {
+      "value_log10": "N/A - low pH hold does NOT inactivate non-enveloped viruses",
+      "notes": "Low pH hold is not effective against non-enveloped viruses (e.g., Parvovirus). Separate clearance steps (nanofiltration, UV inactivation) are required. Source: ICH_Q5A_R2.",
+      "source": "ICH_Q5A_R2"
+    }
+  },
+  "industry_standard_parameters_mAb_low_pH_hold": {
+    "_description": "Industry-consensus worst-case parameters for low-pH hold viral inactivation of mAb Protein A eluate. These are locked from the client's validated Viral Clearance Report - Module 3 does NOT predict or extrapolate these values.",
+    "target_pH": {
+      "value": 3.6,
+      "range_min": 3.5,
+      "range_max": 3.8,
+      "notes": "pH 3.5-3.8 validated range for X-MuLV inactivation. Below pH 3.5 risks mAb aggregation. Above pH 3.8, inactivation may be incomplete for some enveloped viruses.",
+      "source": "BIOPROCESS_TOOLS_LOPH"
+    },
+    "hold_time_min": {
+      "value": 60,
+      "range_min": 60,
+      "range_max": 120,
+      "notes": "Minimum 60-minute hold at target pH, confirmed at worst-case (highest pH within range). ICH Q5A(R2) requires worst-case conditions be validated.",
+      "source": "ICH_Q5A_R2"
+    },
+    "temperature_C": {
+      "value": 15,
+      "range_min": 15,
+      "range_max": 25,
+      "notes": "Room temperature range (15-25 degrees C). Inactivation is temperature-dependent; lower temperature is worst-case.",
+      "source": "BIOPROCESS_TOOLS_LOPH"
+    },
+    "protein_concentration_mg_mL": {
+      "typical_range": {"min": 2, "max": 8},
+      "notes": "Protein A eluate concentration range typical for mAb. High protein concentrations can buffer acid addition and require more titrant volume."
+    }
+  },
+  "CDMO_vessel_compliance_checks": {
+    "_description": "Module 3 compliance checks for the CDMO low-pH hold vessel. These are pass/fail checks, not scale-up predictions.",
+    "mixing_homogeneity_requirement": {
+      "max_mixing_time_s": 60,
+      "test_method": "Acid-base tracer injection, pH probe response time to 95% homogeneity",
+      "notes": "The CDMO must verify mixing time < 60 s before starting the hold timer to prevent unmixed acid droplets from bypassing inactivation. SOP: titrate pH in Mixer Bag 1, verify homogeneity, then pump into Hold Bag 2. Source: SCALEUP_DOC.",
+      "source": "SCALEUP_DOC"
+    },
+    "pH_electrode_calibration": {
+      "calibration_frequency": "Before each batch",
+      "two_point_calibration_buffers_pH": [4.0, 7.0],
+      "electrode_accuracy_pH_units": 0.05,
+      "notes": "pH control accuracy of +/- 0.05 pH units required to remain within validated 3.5-3.8 pH range."
+    },
+    "acid_dosing_calculation": {
+      "method": "Benchtop titration on a 50 mL sample from the live batch to calculate exact citric acid / HCl volume before automated dosing",
+      "notes": "Prevents acid overshoot. Source: SCALEUP_DOC.",
+      "source": "SCALEUP_DOC"
+    }
+  }
+}
