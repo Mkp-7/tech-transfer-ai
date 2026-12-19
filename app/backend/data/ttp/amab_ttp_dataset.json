@@ -1,0 +1,453 @@
+{
+  "product": "A-Mab (Hypothetical IgG1 mAb)",
+  "source": "CMC Biotech Working Group Case Study v2.1 (representative parameters from published literature)",
+  "process_type": "Fed-batch mammalian cell culture (CHO), upstream + downstream",
+  "cqas": [
+    {
+      "name": "Aggregation (%HMW)",
+      "criticality": "Critical",
+      "rationale": "Directly impacts safety/immunogenicity"
+    },
+    {
+      "name": "Galactosylation (G0F, G1F, G2F)",
+      "criticality": "Critical",
+      "rationale": "Effector function, ADCC activity"
+    },
+    {
+      "name": "Afucosylation (%afucosyl)",
+      "criticality": "Critical",
+      "rationale": "ADCC modulation"
+    },
+    {
+      "name": "High Mannose (%)",
+      "criticality": "Critical",
+      "rationale": "PK/clearance"
+    },
+    {
+      "name": "Host Cell Protein (HCP, ppm)",
+      "criticality": "Critical",
+      "rationale": "Safety, immunogenicity"
+    },
+    {
+      "name": "Titer (g/L)",
+      "criticality": "KPP",
+      "rationale": "Process performance, yield"
+    },
+    {
+      "name": "Cell Viability (%)",
+      "criticality": "KPP",
+      "rationale": "Process performance indicator"
+    },
+    {
+      "name": "C-terminal Lysine (%)",
+      "criticality": "Non-critical",
+      "rationale": "No clinical impact demonstrated"
+    },
+    {
+      "name": "Deamidation (%)",
+      "criticality": "Non-critical",
+      "rationale": "Low risk at observed levels"
+    },
+    {
+      "name": "Oxidation (%)",
+      "criticality": "Non-critical",
+      "rationale": "Low risk at observed levels"
+    }
+  ],
+  "unit_operations": [
+    {
+      "unit_op": "N-2 Seed Culture",
+      "equipment_name": "Seed Bioreactor, 50 L",
+      "scale": "10 L",
+      "parameters": [
+        {
+          "name": "Temperature",
+          "setpoint": "37.0",
+          "range": "36.5 – 37.5",
+          "unit": "°C",
+          "control_method": "Jacketed vessel + PID",
+          "criticality": "KPP",
+          "linked_cqas": [
+            "Cell Viability"
+          ]
+        },
+        {
+          "name": "pH",
+          "setpoint": "7.10",
+          "range": "6.90 – 7.30",
+          "unit": "pH units",
+          "control_method": "CO₂ sparging / NaHCO₃ addition",
+          "criticality": "KPP",
+          "linked_cqas": [
+            "Cell Viability"
+          ]
+        },
+        {
+          "name": "Dissolved Oxygen (DO)",
+          "setpoint": "40",
+          "range": "30 – 60",
+          "unit": "% saturation",
+          "control_method": "Air/O₂ overlay + sparger cascade",
+          "criticality": "KPP",
+          "linked_cqas": [
+            "Cell Viability"
+          ]
+        },
+        {
+          "name": "Agitation",
+          "setpoint": "150",
+          "range": "100 – 200",
+          "unit": "RPM",
+          "control_method": "Variable-speed impeller",
+          "criticality": "Non-critical",
+          "linked_cqas": []
+        },
+        {
+          "name": "Back Pressure",
+          "setpoint": "0.3",
+          "range": "0.1 – 0.5",
+          "unit": "bar(g)",
+          "control_method": "Back-pressure regulator",
+          "criticality": "Non-critical",
+          "linked_cqas": []
+        }
+      ]
+    },
+    {
+      "unit_op": "N-1 Seed Culture",
+      "equipment_name": "Seed Bioreactor, 500 L",
+      "scale": "200 L",
+      "parameters": [
+        {
+          "name": "Temperature",
+          "setpoint": "37.0",
+          "range": "36.5 – 37.5",
+          "unit": "°C",
+          "control_method": "Jacketed vessel + PID",
+          "criticality": "KPP",
+          "linked_cqas": [
+            "Cell Viability"
+          ]
+        },
+        {
+          "name": "pH",
+          "setpoint": "7.10",
+          "range": "6.90 – 7.30",
+          "unit": "pH units",
+          "control_method": "CO₂ sparging / NaHCO₃ addition",
+          "criticality": "KPP",
+          "linked_cqas": [
+            "Cell Viability"
+          ]
+        },
+        {
+          "name": "Dissolved Oxygen (DO)",
+          "setpoint": "40",
+          "range": "30 – 60",
+          "unit": "% saturation",
+          "control_method": "Air/O₂ overlay + sparger cascade",
+          "criticality": "KPP",
+          "linked_cqas": [
+            "Cell Viability"
+          ]
+        },
+        {
+          "name": "Agitation",
+          "setpoint": "120",
+          "range": "80 – 160",
+          "unit": "RPM",
+          "control_method": "Variable-speed impeller",
+          "criticality": "Non-critical",
+          "linked_cqas": []
+        },
+        {
+          "name": "Back Pressure",
+          "setpoint": "0.3",
+          "range": "0.1 – 0.5",
+          "unit": "bar(g)",
+          "control_method": "Back-pressure regulator",
+          "criticality": "Non-critical",
+          "linked_cqas": []
+        }
+      ]
+    },
+    {
+      "unit_op": "Production Fermentation",
+      "equipment_name": "Production Bioreactor, 2000 L",
+      "scale": "2000 L",
+      "parameters": [
+        {
+          "name": "Temperature",
+          "setpoint": "36.5",
+          "range": "35.5 – 37.5",
+          "unit": "°C",
+          "control_method": "Jacketed vessel + PID",
+          "criticality": "CPP",
+          "linked_cqas": [
+            "Galactosylation",
+            "Aggregation"
+          ]
+        },
+        {
+          "name": "pH",
+          "setpoint": "7.00",
+          "range": "6.80 – 7.20",
+          "unit": "pH units",
+          "control_method": "CO₂ sparging / Na₂CO₃ addition via peristaltic pump",
+          "criticality": "CPP",
+          "linked_cqas": [
+            "Aggregation",
+            "Titer",
+            "Cell Viability"
+          ]
+        },
+        {
+          "name": "Dissolved Oxygen (DO)",
+          "setpoint": "40",
+          "range": "20 – 60",
+          "unit": "% saturation",
+          "control_method": "Gas overlay cascade: Stage 1: air, Stage 2: O2 enrichment, Stage 3: agitation; micro-sparger for O₂; macro-sparger for air",
+          "criticality": "CPP",
+          "linked_cqas": [
+            "Aggregation",
+            "High Mannose",
+            "Cell Viability"
+          ]
+        },
+        {
+          "name": "Agitation",
+          "setpoint": "65",
+          "range": "55 – 100",
+          "unit": "RPM",
+          "control_method": "Variable-speed impeller (Rushton), controlled via DO cascade",
+          "criticality": "KPP",
+          "linked_cqas": [
+            "Cell Viability"
+          ]
+        },
+        {
+          "name": "Temperature Shift",
+          "setpoint": "33.0 (Day 5)",
+          "range": "32.0 – 34.0",
+          "unit": "°C",
+          "control_method": "Scheduled step change via jacket PID",
+          "criticality": "CPP",
+          "linked_cqas": [
+            "Galactosylation",
+            "Aggregation",
+            "Titer"
+          ]
+        },
+        {
+          "name": "Back Pressure",
+          "setpoint": "0.5",
+          "range": "0.3 – 0.7",
+          "unit": "bar(g)",
+          "control_method": "Back-pressure regulator",
+          "criticality": "Non-critical",
+          "linked_cqas": []
+        },
+        {
+          "name": "Feed A Rate (glucose-based)",
+          "setpoint": "Specific consumption-based",
+          "range": "1.5 – 4.0 % v/v/day",
+          "unit": "% v/v/day",
+          "control_method": "Peristaltic pump, automated on glucose sensor feedback",
+          "criticality": "KPP",
+          "linked_cqas": [
+            "Titer",
+            "Cell Viability"
+          ]
+        },
+        {
+          "name": "Feed B Rate (amino acid supplement)",
+          "setpoint": "Fixed ratio to Feed A",
+          "range": "0.5 – 1.5 % v/v/day",
+          "unit": "% v/v/day",
+          "control_method": "Peristaltic pump, ratio-controlled",
+          "criticality": "KPP",
+          "linked_cqas": [
+            "Titer",
+            "Galactosylation"
+          ]
+        },
+        {
+          "name": "Glucose Concentration (in-process)",
+          "setpoint": "3.0",
+          "range": "1.5 – 6.0",
+          "unit": "g/L",
+          "control_method": "Automated feedback via at-line glucose analyser + Feed A pump",
+          "criticality": "KPP",
+          "linked_cqas": [
+            "Titer",
+            "Cell Viability"
+          ]
+        },
+        {
+          "name": "Osmolality",
+          "setpoint": "340",
+          "range": "280 – 400",
+          "unit": "mOsm/kg",
+          "control_method": "Monitored; controlled indirectly via media formulation",
+          "criticality": "KPP",
+          "linked_cqas": [
+            "Cell Viability",
+            "Aggregation"
+          ]
+        },
+        {
+          "name": "Inoculation Density",
+          "setpoint": "0.5",
+          "range": "0.3 – 0.8",
+          "unit": "x10^6 cells/mL",
+          "control_method": "Process step (N-1 harvest timing)",
+          "criticality": "KPP",
+          "linked_cqas": [
+            "Titer",
+            "Cell Viability"
+          ]
+        },
+        {
+          "name": "Harvest Viability Trigger",
+          "setpoint": "60",
+          "range": "> 60",
+          "unit": "% viable cells",
+          "control_method": "At-line cell count, automated harvest trigger",
+          "criticality": "KPP",
+          "linked_cqas": [
+            "HCP",
+            "Aggregation"
+          ]
+        }
+      ]
+    },
+    {
+      "unit_op": "Protein A Capture",
+      "equipment_name": "Chromatography Skid with Protein A Column",
+      "scale": "Production",
+      "parameters": [
+        {
+          "name": "Load pH",
+          "setpoint": "7.2",
+          "range": "7.0 – 7.4",
+          "unit": "pH units",
+          "control_method": "In-line pH probe + buffer ratio",
+          "criticality": "KPP",
+          "linked_cqas": [
+            "Aggregation",
+            "HCP"
+          ]
+        },
+        {
+          "name": "Elution pH",
+          "setpoint": "3.5",
+          "range": "3.3 – 3.7",
+          "unit": "pH units",
+          "control_method": "In-line pH probe + buffer ratio",
+          "criticality": "CPP",
+          "linked_cqas": [
+            "Aggregation"
+          ]
+        },
+        {
+          "name": "Load Density",
+          "setpoint": "35",
+          "range": "20 – 40",
+          "unit": "g protein/L resin",
+          "control_method": "Calculated from titer + volume; UV-based breakthrough monitoring",
+          "criticality": "KPP",
+          "linked_cqas": [
+            "HCP"
+          ]
+        },
+        {
+          "name": "Flow Rate (linear velocity)",
+          "setpoint": "150",
+          "range": "100 – 200",
+          "unit": "cm/hr",
+          "control_method": "Pump speed control",
+          "criticality": "Non-critical",
+          "linked_cqas": []
+        }
+      ]
+    },
+    {
+      "unit_op": "Viral Inactivation",
+      "equipment_name": "Low-pH Hold Vessel with pH Monitoring System",
+      "scale": "Production",
+      "parameters": [
+        {
+          "name": "pH",
+          "setpoint": "3.6",
+          "range": "3.4 – 3.8",
+          "unit": "pH units",
+          "control_method": "pH probe + citric acid addition",
+          "criticality": "CPP",
+          "linked_cqas": [
+            "Aggregation"
+          ]
+        },
+        {
+          "name": "Hold Time",
+          "setpoint": "60",
+          "range": "≥ 60",
+          "unit": "minutes",
+          "control_method": "Timer, manual or automated",
+          "criticality": "CPP",
+          "linked_cqas": [
+            "Aggregation"
+          ]
+        },
+        {
+          "name": "Temperature",
+          "setpoint": "15",
+          "range": "10 – 25",
+          "unit": "°C",
+          "control_method": "Ambient or cold room controlled",
+          "criticality": "KPP",
+          "linked_cqas": []
+        }
+      ]
+    },
+    {
+      "unit_op": "UF/DF",
+      "equipment_name": "TFF Skid",
+      "scale": "Production",
+      "parameters": [
+        {
+          "name": "Target Protein Concentration",
+          "setpoint": "15",
+          "range": "10 – 20",
+          "unit": "g/L (pre-DF)",
+          "control_method": "UV/A280 or in-line concentration sensor + pump speed",
+          "criticality": "KPP",
+          "linked_cqas": [
+            "Aggregation"
+          ]
+        },
+        {
+          "name": "Transmembrane Pressure (TMP)",
+          "setpoint": "1.5",
+          "range": "0.5 – 2.5",
+          "unit": "bar",
+          "control_method": "Pressure gauges + feed pump control",
+          "criticality": "KPP",
+          "linked_cqas": [
+            "Aggregation"
+          ]
+        },
+        {
+          "name": "Diafiltration Volumes",
+          "setpoint": "8",
+          "range": "6 – 10",
+          "unit": "diavolumes",
+          "control_method": "Volume-based calculation, flow meters",
+          "criticality": "KPP",
+          "linked_cqas": [
+            "Aggregation"
+          ]
+        }
+      ]
+    }
+  ]
+}
