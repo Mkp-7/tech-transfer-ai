@@ -1,0 +1,103 @@
+<mxfile host="Electron">
+  <diagram id="d" name="TechTransferAI_module3.drawio">
+    <mxGraphModel dx="956" dy="780" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="1020" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="c11" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;" value="&lt;b style=&#39;font-size:22px&#39;&gt;Module 3 - Scale-Up Engine&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:12px&#39;&gt;Which script uses which data, and how that data was created. Folder: app/backend/modules/module3/ and module3/data/&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="1300" x="40" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;" value="&lt;b style=&#39;font-size:14px;color:#1f3a5f&#39;&gt;SCRIPTS&lt;/b&gt;" vertex="1">
+          <mxGeometry height="24" width="300" x="40" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;" value="&lt;b style=&#39;font-size:14px;color:#1f3a5f&#39;&gt;DATA FILES / SOURCES&lt;/b&gt;" vertex="1">
+          <mxGeometry height="24" width="470" x="640" y="95" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#1f3a5f;strokeColor=#0f1f33;fontColor=#ffffff;" value="&lt;b&gt;router.py&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;API endpoint /api/m3/run - takes context, harvest volume, titer, rpm / vvm&lt;/span&gt;" vertex="1">
+          <mxGeometry height="64" width="300" x="40" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#1f3a5f;strokeColor=#0f1f33;fontColor=#ffffff;" value="&lt;b&gt;pipeline.py&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Bioreactor, Protein A, viral inactivation and TFF scale-up checks&lt;/span&gt;" vertex="1">
+          <mxGeometry height="64" width="300" x="40" y="220" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;" value="&lt;b&gt;data/vessel_characterization.json&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Derived from Sartorius BIOSTAT STR datasheet + App Note AN-50010 (kLa / mixing tables)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="64" width="470" x="640" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;" value="&lt;b&gt;data/chromatography_specs.json&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Derived from Cytiva MabSelect PrismA datasheet + Repligen OPUS column guide&lt;/span&gt;" vertex="1">
+          <mxGeometry height="64" width="470" x="640" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;" value="&lt;b&gt;data/tff_specs.json&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Derived from MilliporeSigma Pellicon 3 datasheet, TB1005 scale-up guide, Repligen KrosFlo&lt;/span&gt;" vertex="1">
+          <mxGeometry height="64" width="470" x="640" y="295" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;align=left;" value="&lt;b&gt;data/viral_inactivation_params.json&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Derived from ICH Q5A(R2) guideline PDF, PDA TR-47, A-Mab Case Study Ch. 4&lt;/span&gt;" vertex="1">
+          <mxGeometry height="64" width="470" x="640" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;" value="&lt;b&gt;data/synthetic_kla_waterruns.json&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Synthetic water-run kLa data for a hypothetical 2000 L vessel (In-House mode)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="64" width="470" x="640" y="465" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;" value="&lt;b&gt;data/synthetic_batch_logs.json&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Synthetic batch time series simulated from A-Mab set-points (In-House ML)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="64" width="470" x="640" y="550" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;" value="&lt;b&gt;data/synthetic_chrom_runs.json&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Synthetic Protein A run history (not read by pipeline.py)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="64" width="470" x="640" y="635" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#ffe6cc;strokeColor=#d79b00;align=left;" value="&lt;b&gt;data/synthetic_tff_runs.json&lt;/b&gt;&lt;br&gt;&lt;span style=&#39;font-size:11px&#39;&gt;Synthetic TFF run history (not read by pipeline.py)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="64" width="470" x="640" y="720" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#f5f5f5;strokeColor=#666666;align=left;" value="" vertex="1">
+          <mxGeometry height="64" width="470" x="640" y="820" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" edge="1" parent="1" source="c14" style="html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;rounded=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" target="c15" value="calls run_module3()">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c26" edge="1" parent="1" source="c15" style="html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="c16" value="bioreactors">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c27" edge="1" parent="1" source="c15" style="html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="c17" value="Protein A">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" edge="1" parent="1" source="c15" style="html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="c18" value="TFF">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" edge="1" parent="1" source="c15" style="html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="c19" value="viral inact.">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c30" edge="1" parent="1" source="c15" style="html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="c20" value="In-House: kLa fit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c31" edge="1" parent="1" source="c15" style="html=1;endArrow=block;endFill=1;startArrow=block;startFill=1;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" target="c21" value="In-House: OUR model">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c32" edge="1" parent="1" source="c15" style="html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;strokeColor=#aaaaaa;fontColor=#888888;" target="c22" value="not used">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c33" edge="1" parent="1" source="c15" style="html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;dashed=1;strokeColor=#aaaaaa;fontColor=#888888;" target="c23" value="not used">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c34" edge="1" parent="1" source="c15" style="html=1;endArrow=block;endFill=1;strokeWidth=1.5;fontSize=11;labelBackgroundColor=#ffffff;rounded=1;exitX=1;exitY=0.5;entryX=0;entryY=0.25;entryDx=0;entryDy=0;" target="CVESEakCPvkgHKE785oz-1" value="returns JSON">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c35" parent="1" style="text;html=1;whiteSpace=wrap;align=left;verticalAlign=top;" value="&lt;b&gt;Legend - how the data was created&lt;/b&gt;" vertex="1">
+          <mxGeometry height="20" width="200" x="1180" y="125" as="geometry" />
+        </mxCell>
+        <mxCell id="c36" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#1f3a5f;strokeColor=#0f1f33;fontColor=#ffffff;fontSize=11;" value="Script / template (.py, .j2)" vertex="1">
+          <mxGeometry height="30" width="300" x="1180" y="149" as="geometry" />
+        </mxCell>
+        <mxCell id="c37" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#dae8fc;strokeColor=#6c8ebf;fontSize=11;" value="Derived JSON (built by hand from public PDFs / datasheets)" vertex="1">
+          <mxGeometry height="40" width="300" x="1180" y="185" as="geometry" />
+        </mxCell>
+        <mxCell id="c38" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#ffe6cc;strokeColor=#d79b00;fontSize=11;" value="Synthetically generated" vertex="1">
+          <mxGeometry height="40" width="300" x="1180" y="231" as="geometry" />
+        </mxCell>
+        <mxCell id="c39" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#f5f5f5;strokeColor=#666666;fontSize=11;" value="Generated output" vertex="1">
+          <mxGeometry height="40" width="300" x="1180" y="277" as="geometry" />
+        </mxCell>
+        <mxCell id="c40" parent="1" style="rounded=1;whiteSpace=wrap;html=1;arcSize=8;fontSize=12;spacing=6;fillColor=#fffbe6;strokeColor=#b38f00;align=left;verticalAlign=top;fontSize=11;" value="&lt;b&gt;Notes&lt;/b&gt;&lt;ul style=&#39;margin:4px 0 0 0;padding-left:16px;font-size:11px&#39;&gt;&lt;li&gt;Output is JSON shown in the UI (no file written).&lt;/li&gt;&lt;li&gt;CDMO mode uses only the derived vendor files.&lt;/li&gt;&lt;li&gt;Double arrows = script reads the data file.&lt;/li&gt;&lt;/ul&gt;" vertex="1">
+          <mxGeometry height="130" width="300" x="1180" y="333" as="geometry" />
+        </mxCell>
+        <mxCell id="CVESEakCPvkgHKE785oz-1" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#F5F5F5;" value="&lt;b style=&quot;text-align: left;&quot;&gt;Scale-up results (JSON response)&lt;/b&gt;&lt;br style=&quot;text-align: left;&quot;&gt;&lt;span style=&quot;text-align: left; font-size: 11px;&quot;&gt;Pass / Warning / Fail flags per unit op - returned as JSON to the UI (no file written)&lt;/span&gt;" vertex="1">
+          <mxGeometry height="60" width="480" x="640" y="822" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
