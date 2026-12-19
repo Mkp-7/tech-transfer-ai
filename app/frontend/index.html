@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tech Transfer AI</title>
+  <link rel="stylesheet" href="/static/css/main.css" />
+</head>
+<body>
+  <nav class="navbar">
+    <div class="nav-brand">
+      <span class="nav-logo">⚗</span>
+      <span class="nav-title">Tech Transfer AI</span>
+      <span class="nav-subtitle">Speed Up TechTransfer</span>
+    </div>
+    <div class="nav-modules">
+      <a class="nav-link" data-page="m1" href="#">M1: URS Generation</a>
+      <a class="nav-link" data-page="m2" href="#">M2: Gap Analysis</a>
+      <a class="nav-link" data-page="m3" href="#">M3: Scale-Up Engine</a>
+      <a class="nav-link" data-page="m4" href="#">M4: Deviation &amp; CAPA</a>
+    </div>
+  </nav>
+
+  <main class="container">
+
+    <!-- MODULE 1 -->
+    <section id="page-m1" class="page">
+      <div class="page-header">
+        <h1>Module 1: URS Generation</h1>
+        <p class="page-desc">
+          Extracts process parameters from a Technology Transfer Package (TTP) and generates
+          a structured User Requirements Specification (URS) draft for equipment procurement.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="step-badge">1</span>
+            <h2>Select Equipment</h2>
+          </div>
+          <div class="card-body">
+            <label class="label">TTP Source</label>
+            <select id="ttp-source" class="select">
+              <option value="demo">Demo: A-Mab case study (CMC Biotech WG v2.1)</option>
+              <option value="upload">Upload TTP text file (requires API key)</option>
+            </select>
+
+            <div id="upload-section" class="hidden mt-2">
+              <label class="label">Upload TTP text / PDF extract</label>
+              <input type="file" id="ttp-file" class="file-input" accept=".txt,.pdf" />
+              <label class="label mt-2">ANTHROPIC_API_KEY</label>
+              <input type="password" id="api-key" class="input" placeholder="sk-ant-..." />
+            </div>
+
+            <label class="label mt-2">Equipment</label>
+            <p class="hint" style="margin-top:4px;margin-bottom:4px;">Each equipment item corresponds to a unit operation in the manufacturing process.</p>
+            <select id="unit-op" class="select">
+              <option value="">Loading...</option>
+            </select>
+
+            <label class="label mt-2">Document Number</label>
+            <input type="text" id="doc-number" class="input" value="URS-M1-001" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="step-badge">2</span>
+            <h2>Generate URS</h2>
+          </div>
+          <div class="card-body">
+            <p class="hint">
+              Applies biologics translation rules to convert TTP parameters into
+              equipment URS requirements (accuracy specs, control loop requirements,
+              21 CFR Part 11 data integrity clauses, alarms).
+            </p>
+            <button id="btn-generate" class="btn btn-primary" onclick="generateURS()">
+              Generate URS Draft
+            </button>
+            <div id="spinner" class="spinner hidden"></div>
+            <div id="error-msg" class="error hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="output-section" class="hidden">
+        <div class="output-header">
+          <h2>Generated URS: <span id="output-unit-op"></span></h2>
+          <div class="output-actions">
+            <button class="btn btn-secondary" onclick="downloadDocx()">
+              ⬇ Download .docx
+            </button>
+            <button class="btn btn-outline" onclick="copyMarkdown()">
+              📋 Copy Markdown
+            </button>
+          </div>
+        </div>
+        <div id="urs-preview" class="urs-preview"></div>
+      </div>
+    </section>
+
+    <!-- MODULE 2 -->
+    <section id="page-m2" class="page">
+      <div class="page-header">
+        <h1>Module 2: Gap Analysis</h1>
+        <p class="page-desc">
+          Compares process requirements from the URS (Module 1) against a CDMO's
+          qualified operating ranges (IQ/OQ/PQ records). Surfaces gaps with severity
+          scoring and suggested resolution paths. Output: in-browser summary table
+          and downloadable Excel report.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="step-badge">1</span>
+            <h2>Select Equipment</h2>
+          </div>
+          <div class="card-body">
+            <label class="label">Process Requirements Source</label>
+            <select id="m2-req-source" class="select">
+              <option value="demo">Demo: A-Mab case study (CMC Biotech WG v2.1)</option>
+            </select>
+
+            <label class="label mt-2">Equipment</label>
+            <select id="m2-unit-op" class="select">
+              <option value="">Loading...</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="step-badge">2</span>
+            <h2>CDMO Equipment Data</h2>
+          </div>
+          <div class="card-body">
+            <label class="label">CDMO Profile</label>
+            <select id="m2-cdmo-source" class="select">
+              <option value="demo">Demo: Sartorius BIOSTAT STR (synthetic, cited)</option>
+              <option value="upload" disabled>Upload CDMO files - Excel + PDF (coming soon)</option>
+            </select>
+            <p class="hint mt-2">
+              The demo profile is a synthetic dataset derived from published Sartorius
+              BIOSTAT STR specifications and ISPE/PDA qualification frameworks.
+              Full source citations are in
+              <code>data/equipment/README_SOURCES.md</code>.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:20px">
+        <div class="card-header">
+          <span class="step-badge">3</span>
+          <h2>Run Gap Analysis</h2>
+        </div>
+        <div class="card-body">
+          <button id="btn-m2-run" class="btn btn-primary" onclick="runGapAnalysis()">
+            Run Gap Analysis
+          </button>
+          <div id="m2-spinner" class="spinner hidden"></div>
+          <div id="m2-error" class="error hidden"></div>
+        </div>
+      </div>
+
+      <div id="m2-results" class="hidden">
+        <div id="m2-banner" class="gap-banner"></div>
+
+        <!-- Equipment mapping card -->
+        <div id="m2-equipment-mapping" class="hidden"></div>
+
+        <div class="gap-summary-row" id="m2-summary-cards"></div>
+
+        <div class="output-header" style="margin-top:20px">
+          <h2>Detailed Results: <span id="m2-output-unit-op"></span></h2>
+          <div class="output-actions">
+            <button class="btn btn-secondary" onclick="downloadGapExcel()">
+              ⬇ Download Excel Report
+            </button>
+          </div>
+        </div>
+
+        <div class="table-scroll">
+          <table id="m2-gap-table" class="gap-table">
+            <thead>
+              <tr>
+                <th>Parameter</th>
+                <th>Parameter Type</th>
+                <th>Required Range</th>
+                <th>OQ Qualified Range</th>
+                <th>OEM Range</th>
+                <th>Gap / Severity</th>
+                <th>Resolution</th>
+              </tr>
+            </thead>
+            <tbody id="m2-gap-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <button class="legend-toggle-btn" onclick="toggleLegend()">&#9432; What do these ratings mean?</button>
+      <div id="m2-legend" class="legend-panel hidden">
+        <div class="legend-row">
+          <div class="legend-item">
+            <span class="chip chip-green">No Gap</span>
+            <span class="legend-desc">OQ qualified range fully covers the process requirement - no action needed</span>
+          </div>
+          <div class="legend-item">
+            <span class="chip chip-red">Critical - Procedural</span>
+            <span class="legend-desc">CPP parameter: OQ range too narrow, but hardware can reach it - OQ addendum required, blocks transfer</span>
+          </div>
+          <div class="legend-item">
+            <span class="chip chip-red">Critical - Hardware</span>
+            <span class="legend-desc">CPP parameter: OEM hardware physically cannot meet the requirement - equipment change required</span>
+          </div>
+          <div class="legend-item">
+            <span class="chip chip-orange">Major - Procedural</span>
+            <span class="legend-desc">KPP parameter: OQ range too narrow, hardware can reach it - OQ addendum required</span>
+          </div>
+          <div class="legend-item">
+            <span class="chip chip-orange">Major - Hardware</span>
+            <span class="legend-desc">KPP parameter: OEM hardware cannot meet the requirement - equipment change required</span>
+          </div>
+          <div class="legend-item">
+            <span class="chip chip-blue">Minor - Procedural / Hardware</span>
+            <span class="legend-desc">Non-critical parameter gap - transfer may proceed with documented risk assessment</span>
+          </div>
+          <div class="legend-item">
+            <span class="chip chip-grey">Undetermined</span>
+            <span class="legend-desc">No CDMO data available for this parameter - request data manually</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 3 -->
+    <section id="page-m3" class="page">
+      <div class="page-header">
+        <h1>Module 3: Component-Level Scale-Up Engine</h1>
+        <p class="page-desc">
+          Sizes every sub-component (impeller, sparger, heat transfer, chromatography column,
+          viral inactivation vessel, TFF membrane stack) for a target harvest volume and titer.
+          Flags Pass / Warning / Fail per component with the governing equation and method.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="step-badge">1</span>
+            <h2>Process Parameters</h2>
+          </div>
+          <div class="card-body">
+            <label class="label">Manufacturing Context</label>
+            <select id="m3-context" class="select">
+              <option value="CDMO">CDMO - vendor lookup tables + ROM</option>
+              <option value="In-House">In-House - physics + ML (scipy / sklearn)</option>
+            </select>
+
+            <label class="label mt-2">Harvest Volume (L)</label>
+            <input type="number" id="m3-harvest-vol" class="input" value="2000" min="10" max="20000" />
+
+            <label class="label mt-2">Harvest Titer (g/L)</label>
+            <input type="number" id="m3-harvest-titer" class="input" value="2.0" step="0.1" min="0.1" max="20" />
+
+            <label class="label mt-2">Buffer Temperature (°C) <span class="hint-inline">affects Darcy &amp; H-P pressure drop</span></label>
+            <input type="number" id="m3-buf-temp" class="input" value="20" min="2" max="40" />
+
+            <label class="label mt-2">Protein Concentration in TFF (mg/mL) <span class="hint-inline">0 = buffer only</span></label>
+            <input type="number" id="m3-prot-conc" class="input" value="0" min="0" max="300" />
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="step-badge">2</span>
+            <h2>Bioreactor Setpoints <span style="font-weight:400;font-size:0.85em">(optional overrides)</span></h2>
+          </div>
+          <div class="card-body">
+            <p class="hint">
+              Leave blank to use defaults (65 RPM / 0.03 vvm for 2000 L production vessel).
+              The coupled kLa solver flags when defaults don't meet peak OUR.
+            </p>
+            <label class="label mt-2">Production RPM</label>
+            <input type="number" id="m3-prod-rpm" class="input" placeholder="e.g. 90" min="20" max="300" />
+            <label class="label mt-2">Production vvm</label>
+            <input type="number" id="m3-prod-vvm" class="input" placeholder="e.g. 0.05" step="0.01" min="0.005" max="0.5" />
+
+            <button id="btn-m3-run" class="btn btn-primary mt-2" onclick="runScaleUp()">
+              Run Scale-Up Analysis
+            </button>
+            <div id="m3-spinner" class="spinner hidden"></div>
+            <div id="m3-error" class="error hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="m3-results" class="hidden">
+        <div class="output-header">
+          <h2>Scale-Up Report: <span id="m3-context-label"></span></h2>
+          <div id="m3-overall-badge" class="flag-badge"></div>
+        </div>
+
+        <div id="m3-summary-row" class="summary-row"></div>
+        <div id="m3-unit-ops"></div>
+
+        <div id="m3-data-gaps" class="hidden">
+          <h3 class="section-title">Data Gaps</h3>
+          <ul id="m3-gaps-list" class="gaps-list"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- MODULE 4 -->
+    <section id="page-m4" class="page">
+      <div class="page-header">
+        <h1>Module 4: Deviation &amp; CAPA Analysis</h1>
+        <p class="page-desc">
+          Pulls FDA inspection citations and recalls for a CDMO by FEI number, scores each unit op
+          for deviation risk, and generates a CAPA register with a downloadable Excel report.
+        </p>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <div class="card-header">
+            <span class="step-badge">1</span>
+            <h2>CDMO Site</h2>
+          </div>
+          <div class="card-body">
+            <label class="label">FDA Establishment Identifier (FEI)</label>
+            <input type="text" id="m4-fei" class="input" placeholder="e.g. 3003949970" />
+            <label class="label mt-2">Site Name <span class="hint-inline">(optional - resolved from FDA if blank)</span></label>
+            <input type="text" id="m4-site-name" class="input" placeholder="e.g. Lonza Biologics Portsmouth" />
+            <label class="label mt-2">Module 2 Flags <span class="hint-inline">(from Gap Analysis runs - optional)</span></label>
+            <details id="m4-m2-flags" class="flag-dropdown">
+              <summary class="select flag-dropdown-summary">No Module 2 flags yet</summary>
+              <div class="flag-dropdown-panel"></div>
+            </details>
+            <label class="label mt-2">Module 3 Flags <span class="hint-inline">(from Scale-Up run - optional)</span></label>
+            <details id="m4-m3-flags" class="flag-dropdown">
+              <summary class="select flag-dropdown-summary">No Module 3 flags yet</summary>
+              <div class="flag-dropdown-panel"></div>
+            </details>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <span class="step-badge">2</span>
+            <h2>Run Analysis</h2>
+          </div>
+          <div class="card-body">
+            <p class="hint">
+              Fetches 483 inspection citations and inspection outcomes from the FDA Data Dashboard,
+              scores each unit op against the Biologics industry baseline, and generates a CAPA register.
+              Requires FDA_DD_USER and FDA_DD_KEY to be set on the server.
+            </p>
+            <button id="btn-m4-run" class="btn btn-primary" onclick="runCAPAAnalysis()">
+              Run Deviation &amp; CAPA Analysis
+            </button>
+            <div id="m4-spinner" class="spinner hidden"></div>
+            <div id="m4-error" class="error hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="m4-results" class="hidden">
+        <div class="output-header">
+          <h2>CAPA Report: <span id="m4-site-label"></span></h2>
+          <div class="output-actions">
+            <a id="m4-download-link" class="btn btn-secondary" href="#" download>
+              &#11015; Download Excel Report
+            </a>
+          </div>
+        </div>
+
+        <div id="m4-risk-summary" class="summary-row"></div>
+
+        <div id="m4-inspection-block" class="hidden">
+          <h3 class="section-title">Site Inspection Profile</h3>
+          <div id="m4-inspection-info" class="component-row"></div>
+        </div>
+
+        <h3 class="section-title">Unit Op Risk Scores</h3>
+        <div id="m4-unit-op-risks"></div>
+
+        <h3 class="section-title">CAPA Register <span id="m4-capa-count" style="font-weight:400;font-size:0.9em"></span></h3>
+        <div id="m4-capa-list"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
