@@ -1,0 +1,222 @@
+{
+  "_dataset_meta": {
+    "name": "Module 3 - CDMO Equipment Characterization Library: Bioreactor Vessel Data",
+    "version": "2.0",
+    "created": "2026-11-19",
+    "description": "Component-level vessel specifications, kLa/mixing lookup tables, and heat transfer parameters for Sartorius BIOSTAT STR single-use bioreactors at 10 L, 200 L, and 2000 L scales. Used by Module 3 CDMO path for facility-fit optimization. Covers four functional sub-components per the biopharma_component_scaleup_2026.md framework: (1) Impeller assembly, (2) Sparger & gas MFCs, (3) Heat transfer jacket/TCU, (4) Vessel shell & baffles.",
+    "sources": [
+      {
+        "id": "SARTORIUS_STR_DS",
+        "citation": "Sartorius AG. BIOSTAT STR Single-Use Bioreactor Technical Datasheet (2023). Sartorius, Goettingen, Germany. https://www.sartorius.com/en/products/fermentation-bioreactors/single-use-bioreactors/biostat-str. Source of vessel geometry, impeller dimensions, working volume ranges, and sparger configurations for STR 10, STR 200, and STR 2000."
+      },
+      {
+        "id": "SARTORIUS_AN50010",
+        "citation": "Sartorius AG. BIOSTAT STR Scale-Up Application Note AN-50010 (2022). Sartorius, Goettingen, Germany. https://www.sartorius.com/en/applications/bioprocess/single-use-bioreactors/biostat-str-scale-up. Source of pre-measured kLa and mixing time lookup tables (measured at 37 degrees C with water-glycerol test medium simulating CHO cell culture medium viscosity), impeller power numbers (Np) for Sartorius segment blade impellers, and scale-up P/V equivalence data."
+      },
+      {
+        "id": "PAUL2004",
+        "citation": "Paul, E.L., Atiemo-Obeng, V.A., Kresta, S.M. (Eds.) (2004). Handbook of Industrial Mixing: Science and Practice. Wiley-Interscience, Hoboken, NJ. ISBN 978-0-471-26919-9. Table 6-1 source of impeller power numbers (Np) for Rushton, pitched-blade (PBT), marine, and segment blade impeller types."
+      },
+      {
+        "id": "INCROPERA2007",
+        "citation": "Incropera, F.P., Dewitt, D.P., Bergman, T.L., Lavine, A.S. (2007). Fundamentals of Heat and Mass Transfer, 6th ed. Wiley, Hoboken, NJ. ISBN 978-0-471-45728-2. Source of Q = U * A * delta_T overall heat transfer equation and U values for jacketed vessels with agitated aqueous media (U approx 380-450 W/m2/K for single-use bag with cooling water)."
+      },
+      {
+        "id": "NIENOW2006",
+        "citation": "Nienow, A.W. (2006). Reactor engineering in large scale animal cell culture. Cytotechnology, 50(1-3), 9-33. DOI: 10.1007/s10616-006-9005-8. Source of CHO cell shear stress limit (Kolmogorov eddy scale lambda_K > 50 micron threshold) and typical P/V range (10-30 W/m3) for CHO mammalian cell culture bioreactors."
+      },
+      {
+        "id": "VANTRIT1979",
+        "citation": "Van't Riet, K. (1979). Review of measuring methods and results in nonviscous gas-liquid mass transfer in stirred vessels. Industrial & Engineering Chemistry Process Design and Development, 18(3), 357-364. DOI: 10.1021/i260071a001. Source of power-law kLa correlation form: kLa (1/s) = C * (P/V)^alpha * vs^beta."
+      }
+    ]
+  },
+  "vessels": [
+    {
+      "vessel_id": "BIOSTAT_STR_10",
+      "manufacturer": "Sartorius",
+      "model": "BIOSTAT STR 10",
+      "scale": "N-2 Seed",
+      "source": "SARTORIUS_STR_DS",
+
+      "vessel_geometry": {
+        "working_volume_range_L": {"min": 5, "max": 10},
+        "nominal_working_volume_L": 10,
+        "total_volume_L": 14,
+        "vessel_diameter_D_T_m": 0.195,
+        "vessel_height_H_m": 0.336,
+        "aspect_ratio_H_D": 1.72
+      },
+
+      "impeller": {
+        "type": "Sartorius segment blade (3-blade, 45 deg pitch)",
+        "count": 1,
+        "impeller_diameter_D_i_m": 0.095,
+        "D_i_D_T_ratio": 0.49,
+        "power_number_Np": 0.72,
+        "Np_note": "Np=0.72 for Sartorius 3-blade segment impeller at turbulent Re > 10,000. Source: SARTORIUS_AN50010.",
+        "tip_speed_limit_m_s": 1.5,
+        "P_V_target_W_m3": {"min": 10, "max": 30},
+        "_source": "SARTORIUS_AN50010, NIENOW2006"
+      },
+
+      "sparger": {
+        "type": "Microsparger (sintered polyethylene, 15-40 micron pore)",
+        "aeration_vvm_range": {"min": 0.01, "max": 0.2},
+        "primary_gas": "O2-enriched air",
+        "overlay_gas": "CO2 for pH trim",
+        "_source": "SARTORIUS_STR_DS"
+      },
+
+      "heat_transfer": {
+        "_description": "Jacket heat transfer parameters for TCU sizing verification. Formula: Q = U * A_jacket * delta_T (Incropera 2007).",
+        "U_overall_W_m2_K": 450,
+        "jacket_area_m2": 0.08,
+        "TCU_cooling_capacity_kW": 2.0,
+        "max_metabolic_heat_load_W": 2.6,
+        "metabolic_heat_note": "At 10 L with peak OUR=2.0 mmol/L/h: Q_met = 2.0e-3 mol/L/h * 460 kJ/mol * 10 L / 3600 = 2.6 W. Negligible vs TCU capacity.",
+        "_source": "INCROPERA2007, NIENOW2006"
+      },
+
+      "characterization_data": {
+        "_description": "Pre-measured kLa (per hour) and mixing time (seconds) at 37 degrees C, water-glycerol medium. Source: SARTORIUS_AN50010.",
+        "kLa_lookup_table": [
+          {"rpm": 100, "vvm": 0.02, "kLa_per_h": 3.2,  "mixing_time_s": 20},
+          {"rpm": 100, "vvm": 0.05, "kLa_per_h": 4.8,  "mixing_time_s": 20},
+          {"rpm": 150, "vvm": 0.02, "kLa_per_h": 6.5,  "mixing_time_s": 12},
+          {"rpm": 150, "vvm": 0.05, "kLa_per_h": 10.4, "mixing_time_s": 12},
+          {"rpm": 200, "vvm": 0.05, "kLa_per_h": 15.2, "mixing_time_s": 9},
+          {"rpm": 200, "vvm": 0.10, "kLa_per_h": 21.0, "mixing_time_s": 9},
+          {"rpm": 250, "vvm": 0.05, "kLa_per_h": 22.8, "mixing_time_s": 7},
+          {"rpm": 250, "vvm": 0.10, "kLa_per_h": 30.5, "mixing_time_s": 7}
+        ]
+      }
+    },
+
+    {
+      "vessel_id": "BIOSTAT_STR_200",
+      "manufacturer": "Sartorius",
+      "model": "BIOSTAT STR 200",
+      "scale": "N-1 Seed",
+      "source": "SARTORIUS_STR_DS",
+
+      "vessel_geometry": {
+        "working_volume_range_L": {"min": 100, "max": 200},
+        "nominal_working_volume_L": 200,
+        "total_volume_L": 275,
+        "vessel_diameter_D_T_m": 0.60,
+        "vessel_height_H_m": 0.98,
+        "aspect_ratio_H_D": 1.63
+      },
+
+      "impeller": {
+        "type": "Sartorius segment blade (3-blade, 45 deg pitch)",
+        "count": 2,
+        "impeller_diameter_D_i_m": 0.29,
+        "D_i_D_T_ratio": 0.48,
+        "power_number_Np": 0.72,
+        "Np_note": "Np=0.72 per impeller; dual-impeller total P uses spacing correction factor 1.9x. Source: SARTORIUS_AN50010.",
+        "impeller_spacing_H_D_i": 1.4,
+        "tip_speed_limit_m_s": 1.5,
+        "P_V_target_W_m3": {"min": 10, "max": 50},
+        "_source": "SARTORIUS_AN50010, NIENOW2006"
+      },
+
+      "sparger": {
+        "type": "Microsparger + macrosparger combo",
+        "aeration_vvm_range": {"min": 0.01, "max": 0.1},
+        "primary_gas": "O2-enriched air",
+        "overlay_gas": "CO2",
+        "_source": "SARTORIUS_STR_DS"
+      },
+
+      "heat_transfer": {
+        "_description": "Surface-to-volume ratio starts to limit cooling at 200 L. Source: INCROPERA2007.",
+        "U_overall_W_m2_K": 420,
+        "jacket_area_m2": 1.2,
+        "TCU_cooling_capacity_kW": 8.0,
+        "max_metabolic_heat_load_W": 51,
+        "metabolic_heat_note": "At 200 L with peak OUR=2.0 mmol/L/h: Q_met = 2.0e-3 * 460 * 200 / 3600 = 51 W. TCU capacity 8 kW >> 51 W - sufficient.",
+        "_source": "INCROPERA2007, SARTORIUS_STR_DS"
+      },
+
+      "characterization_data": {
+        "_description": "Pre-measured kLa (per hour) and mixing time (seconds) at 37 degrees C. Source: SARTORIUS_AN50010.",
+        "kLa_lookup_table": [
+          {"rpm": 80,  "vvm": 0.02, "kLa_per_h": 3.8,  "mixing_time_s": 42},
+          {"rpm": 80,  "vvm": 0.05, "kLa_per_h": 5.6,  "mixing_time_s": 42},
+          {"rpm": 120, "vvm": 0.02, "kLa_per_h": 6.2,  "mixing_time_s": 28},
+          {"rpm": 120, "vvm": 0.05, "kLa_per_h": 9.2,  "mixing_time_s": 28},
+          {"rpm": 160, "vvm": 0.05, "kLa_per_h": 14.5, "mixing_time_s": 20},
+          {"rpm": 160, "vvm": 0.10, "kLa_per_h": 20.2, "mixing_time_s": 20},
+          {"rpm": 200, "vvm": 0.05, "kLa_per_h": 21.8, "mixing_time_s": 16},
+          {"rpm": 200, "vvm": 0.10, "kLa_per_h": 29.6, "mixing_time_s": 16}
+        ]
+      }
+    },
+
+    {
+      "vessel_id": "BIOSTAT_STR_2000",
+      "manufacturer": "Sartorius",
+      "model": "BIOSTAT STR 2000",
+      "scale": "Production",
+      "source": "SARTORIUS_STR_DS",
+
+      "vessel_geometry": {
+        "working_volume_range_L": {"min": 1000, "max": 2000},
+        "nominal_working_volume_L": 2000,
+        "total_volume_L": 2800,
+        "vessel_diameter_D_T_m": 1.26,
+        "vessel_height_H_m": 1.90,
+        "aspect_ratio_H_D": 1.51
+      },
+
+      "impeller": {
+        "type": "Sartorius segment blade (3-blade, 45 deg pitch)",
+        "count": 2,
+        "impeller_diameter_D_i_m": 0.59,
+        "D_i_D_T_ratio": 0.47,
+        "power_number_Np": 0.72,
+        "Np_note": "Np=0.72 per impeller; dual-impeller spacing correction 1.9x. Source: SARTORIUS_AN50010.",
+        "impeller_spacing_H_D_i": 1.4,
+        "tip_speed_limit_m_s": 2.0,
+        "P_V_target_W_m3": {"min": 10, "max": 50},
+        "_source": "SARTORIUS_AN50010, NIENOW2006"
+      },
+
+      "sparger": {
+        "type": "Microsparger + macrosparger combo",
+        "aeration_vvm_range": {"min": 0.005, "max": 0.05},
+        "primary_gas": "O2-enriched air (up to 100% O2 at high VCD)",
+        "overlay_gas": "CO2",
+        "_note": "At 2000 L, vvm is lower (0.03-0.05) to limit foam and CO2 stripping kinetics.",
+        "_source": "SARTORIUS_STR_DS"
+      },
+
+      "heat_transfer": {
+        "_description": "At 2000 L, surface-to-volume ratio (A/V) is significantly lower than bench scale. Heat balance must be verified: Q_removed = U * A_jacket * (T_process - T_coolant) > Q_metabolic + Q_agitation. Source: INCROPERA2007.",
+        "U_overall_W_m2_K": 380,
+        "jacket_area_m2": 8.5,
+        "TCU_cooling_capacity_kW": 80.0,
+        "max_metabolic_heat_load_W": 511,
+        "metabolic_heat_note": "At 2000 L with peak OUR=2.0 mmol/L/h: Q_met = 2.0e-3 * 460 * 2000 / 3600 = 511 W. Add ~100 W agitation heat at 65 RPM. TCU 80 kW capacity >> 611 W load. Flag if VCD exceeds 20e6 cells/mL.",
+        "heat_balance_formula": "Q_removed_W = U_W_m2_K * jacket_area_m2 * (T_process_C - T_coolant_C); verify Q_removed > Q_metabolic + Q_agitation",
+        "_source": "INCROPERA2007, SARTORIUS_STR_DS"
+      },
+
+      "characterization_data": {
+        "_description": "Pre-measured kLa (per hour) and mixing time (seconds) at 37 degrees C. Source: SARTORIUS_AN50010.",
+        "kLa_lookup_table": [
+          {"rpm": 40,  "vvm": 0.01, "kLa_per_h": 1.8,  "mixing_time_s": 90},
+          {"rpm": 40,  "vvm": 0.03, "kLa_per_h": 2.9,  "mixing_time_s": 90},
+          {"rpm": 65,  "vvm": 0.02, "kLa_per_h": 4.5,  "mixing_time_s": 55},
+          {"rpm": 65,  "vvm": 0.03, "kLa_per_h": 6.5,  "mixing_time_s": 55},
+          {"rpm": 65,  "vvm": 0.05, "kLa_per_h": 9.8,  "mixing_time_s": 55},
+          {"rpm": 90,  "vvm": 0.03, "kLa_per_h": 10.2, "mixing_time_s": 38},
+          {"rpm": 90,  "vvm": 0.05, "kLa_per_h": 15.4, "mixing_time_s": 38},
+          {"rpm": 120, "vvm": 0.05, "kLa_per_h": 24.1, "mixing_time_s": 28}
+        ]
+      }
+    }
+  ]
+}
