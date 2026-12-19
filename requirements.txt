@@ -1,0 +1,2 @@
+-r app/backend/requirements.txt
+streamlit>=1.45,<2
