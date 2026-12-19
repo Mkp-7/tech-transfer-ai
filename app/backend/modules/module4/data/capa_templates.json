@@ -1,0 +1,67 @@
+{
+  "_comment": "CAPA text templates keyed by deviation category. Placeholders: {unit_op}, {site_name}, {cfr}",
+
+  "equipment_qualification": {
+    "root_cause_theme": "Equipment not fully qualified (IQ/OQ/PQ) or qualification records incomplete for {unit_op}.",
+    "corrective_action": "Review and complete IQ/OQ/PQ documentation for all {unit_op} equipment at {site_name}. Close any open qualification discrepancies before PPQ batches begin.",
+    "preventive_action": "Add equipment re-qualification triggers (after maintenance, software change, relocation) to the Quality Agreement with {site_name}. Require annual calibration review for {unit_op}.",
+    "owner_role": "Quality Assurance / Validation Engineering",
+    "verification_method": "Audit of qualification binders; review of calibration logs during tech transfer audit."
+  },
+  "cleaning_validation": {
+    "root_cause_theme": "Cleaning procedures for {unit_op} not validated or not consistently followed at {site_name}.",
+    "corrective_action": "Obtain and review cleaning validation reports for all {unit_op} product-contact surfaces at {site_name}. Confirm acceptance criteria include TOC and bioburden limits relevant to your mAb process.",
+    "preventive_action": "Include cleaning validation status as a Quality Agreement deliverable. Require notification of any cleaning procedure change before next campaign.",
+    "owner_role": "Quality Assurance",
+    "verification_method": "Review of cleaning validation reports during tech transfer audit; inclusion in PPQ batch record checklist."
+  },
+  "data_integrity": {
+    "root_cause_theme": "Data integrity controls (audit trails, access rights, backup) inadequate for {unit_op} systems at {site_name} ({cfr}).",
+    "corrective_action": "Request {site_name} data integrity assessment for all computerized systems used in {unit_op}. Confirm 21 CFR Part 11 / Annex 11 compliance status.",
+    "preventive_action": "Add data integrity requirements to Quality Agreement: audit trails enabled and uneditable, access controls documented, backup verified quarterly.",
+    "owner_role": "Quality Assurance / IT",
+    "verification_method": "System audit during tech transfer audit; spot-check of audit trail entries in first PPQ batch."
+  },
+  "process_controls": {
+    "root_cause_theme": "Written procedures for {unit_op} not followed or not adequately defined at {site_name} ({cfr}).",
+    "corrective_action": "Review {site_name} SOPs for {unit_op} against your process requirements. Identify gaps before PPQ. Confirm deviation and OOS investigation procedures cover your critical process parameters.",
+    "preventive_action": "Require {site_name} to notify you of any SOP revision affecting {unit_op} critical parameters. Review revised SOPs before next batch.",
+    "owner_role": "Process Development / Quality Assurance",
+    "verification_method": "SOP review during tech transfer audit; deviation log review after first three PPQ batches."
+  },
+  "sterility_aseptic": {
+    "root_cause_theme": "Microbiological contamination controls for {unit_op} not adequate at {site_name} ({cfr}).",
+    "corrective_action": "Review {site_name} environmental monitoring program for zones associated with {unit_op}. Confirm bioburden and endotoxin limits, action levels, and trend analysis are in place.",
+    "preventive_action": "Include EM alert and action levels, cleanroom classification, and gowning qualification requirements in the Quality Agreement. Review EM data from last 12 months before PPQ.",
+    "owner_role": "Quality Assurance / Microbiology",
+    "verification_method": "EM data review; audit of cleanroom classification certificates."
+  },
+  "analytical_testing": {
+    "root_cause_theme": "Laboratory testing procedures or records for {unit_op} intermediates not adequate at {site_name} ({cfr}).",
+    "corrective_action": "Confirm method transfer or method bridging studies are complete for all in-process and release tests associated with {unit_op}. Review OOS investigation procedure.",
+    "preventive_action": "Add method transfer acceptance criteria and reference standard management to Quality Agreement. Require prior notification of any method change.",
+    "owner_role": "Analytical Development / Quality Assurance",
+    "verification_method": "Method transfer report review; OOS log review during PPQ."
+  },
+  "investigations": {
+    "root_cause_theme": "Deviation or OOS investigations at {site_name} not completed with adequate root cause analysis for {unit_op} events ({cfr}).",
+    "corrective_action": "Review {site_name} deviation log for {unit_op}-related investigations from the last 24 months. Confirm root causes and CAPAs were closed before beginning your process.",
+    "preventive_action": "Include investigation timelines and escalation thresholds in Quality Agreement. Require all deviations from your batches to be shared within 48 hours.",
+    "owner_role": "Quality Assurance",
+    "verification_method": "Deviation log review during tech transfer audit; review of any deviation reports from engineering runs."
+  },
+  "biologics_facility": {
+    "root_cause_theme": "Facility or license compliance issues at {site_name} relevant to biologics manufacturing for {unit_op} ({cfr}).",
+    "corrective_action": "Confirm {site_name} BLA supplement status and facility license is current and covers your product type. Review any pending or recent 483 observations related to facility.",
+    "preventive_action": "Add facility license maintenance and BLA supplement notification requirements to Quality Agreement.",
+    "owner_role": "Regulatory Affairs / Quality Assurance",
+    "verification_method": "FDA establishment database check; BLA supplement review."
+  },
+  "biologics_release": {
+    "root_cause_theme": "Biologics-specific release testing or lot disposition procedures not adequately defined at {site_name} for {unit_op} ({cfr}).",
+    "corrective_action": "Confirm release testing panel and lot disposition authority are defined in the Quality Agreement and align with your BLA specifications.",
+    "preventive_action": "Include lot rejection criteria, certificate of analysis format, and retain sample requirements in Quality Agreement.",
+    "owner_role": "Quality Assurance / Regulatory Affairs",
+    "verification_method": "Review of release test results for engineering runs; CoA format review."
+  }
+}
