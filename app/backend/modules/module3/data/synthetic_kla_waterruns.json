@@ -1,0 +1,234 @@
+{
+  "_dataset_meta": {
+    "name": "Module 3 \u2014 Synthetic In-House Vessel kLa Water-Run Characterization Data",
+    "version": "1.0",
+    "created": "2026-11-19",
+    "data_type": "SYNTHETIC \u2014 not real manufacturing data",
+    "description": "Water-run kLa characterization data for a hypothetical in-house 2000 L stainless-steel bioreactor with Rushton turbine impeller. Used by Module 3 In-House path to fit Van't Riet power-law constants (C, alpha, beta) via scipy.optimize, replacing generic published defaults with vessel-specific constants. Per biopharma_component_scaleup_2026.md Section 1: Python curve-fitting fits C, alpha, beta from historical water-run data to predict kLa at scale.",
+    "vessel": {
+      "vessel_id": "INHOUSE_SS_2000",
+      "type": "Stainless steel 2000 L (hypothetical in-house commercial vessel)",
+      "impeller": "Rushton 6-blade turbine",
+      "D_T_m": 1.3,
+      "D_i_m": 0.52,
+      "D_i_D_T_ratio": 0.4,
+      "power_number_Np": 5.0,
+      "working_volume_L": 2000
+    },
+    "fitting_target": {
+      "model": "kLa (1/s) = C * (P/V)^alpha * vs^beta",
+      "fit_using": "scipy.optimize.curve_fit on (P_V, vs) -> kLa_measured",
+      "true_constants_for_reference": {
+        "C": 0.026,
+        "alpha": 0.4,
+        "beta": 0.5
+      },
+      "_note": "In practice, true constants are unknown. The pipeline fits them from these water-run points."
+    },
+    "basis": {
+      "kLa_model": "Van't Riet K. (1979). Industrial & Engineering Chemistry Process Design and Development, 18(3), 357-364.",
+      "Np_Rushton": "Paul et al. (2004) Handbook of Industrial Mixing, Table 6-1.",
+      "noise": "Gaussian noise seed=77, +/-5% simulates DO probe measurement variability."
+    }
+  },
+  "runs": [
+    {
+      "run_id": "WATERRUN-001",
+      "vessel_id": "INHOUSE_SS_2000",
+      "agitation_rpm": 40,
+      "aeration_vvm": 0.02,
+      "P_V_W_m3": 28.1,
+      "vs_m_s": 1e-05,
+      "kLa_measured_per_h": 1.042,
+      "measurement_method": "Dynamic degassing and re-aeration (DO probe response). Measured in deionized water at 25 degrees C.",
+      "_note": "Synthetic. True kLa generated from Van't Riet with C=0.026, alpha=0.40, beta=0.50 (Van't Riet 1979 coalescing water). Gaussian noise +/-5% simulates DO probe measurement variability."
+    },
+    {
+      "run_id": "WATERRUN-002",
+      "vessel_id": "INHOUSE_SS_2000",
+      "agitation_rpm": 40,
+      "aeration_vvm": 0.04,
+      "P_V_W_m3": 28.1,
+      "vs_m_s": 2e-05,
+      "kLa_measured_per_h": 1.393,
+      "measurement_method": "Dynamic degassing and re-aeration (DO probe response). Measured in deionized water at 25 degrees C.",
+      "_note": "Synthetic. True kLa generated from Van't Riet with C=0.026, alpha=0.40, beta=0.50 (Van't Riet 1979 coalescing water). Gaussian noise +/-5% simulates DO probe measurement variability."
+    },
+    {
+      "run_id": "WATERRUN-003",
+      "vessel_id": "INHOUSE_SS_2000",
+      "agitation_rpm": 40,
+      "aeration_vvm": 0.06,
+      "P_V_W_m3": 28.1,
+      "vs_m_s": 3e-05,
+      "kLa_measured_per_h": 1.791,
+      "measurement_method": "Dynamic degassing and re-aeration (DO probe response). Measured in deionized water at 25 degrees C.",
+      "_note": "Synthetic. True kLa generated from Van't Riet with C=0.026, alpha=0.40, beta=0.50 (Van't Riet 1979 coalescing water). Gaussian noise +/-5% simulates DO probe measurement variability."
+    },
+    {
+      "run_id": "WATERRUN-004",
+      "vessel_id": "INHOUSE_SS_2000",
+      "agitation_rpm": 55,
+      "aeration_vvm": 0.02,
+      "P_V_W_m3": 73.1,
+      "vs_m_s": 1e-05,
+      "kLa_measured_per_h": 1.647,
+      "measurement_method": "Dynamic degassing and re-aeration (DO probe response). Measured in deionized water at 25 degrees C.",
+      "_note": "Synthetic. True kLa generated from Van't Riet with C=0.026, alpha=0.40, beta=0.50 (Van't Riet 1979 coalescing water). Gaussian noise +/-5% simulates DO probe measurement variability."
+    },
+    {
+      "run_id": "WATERRUN-005",
+      "vessel_id": "INHOUSE_SS_2000",
+      "agitation_rpm": 55,
+      "aeration_vvm": 0.04,
+      "P_V_W_m3": 73.1,
+      "vs_m_s": 2e-05,
+      "kLa_measured_per_h": 2.222,
+      "measurement_method": "Dynamic degassing and re-aeration (DO probe response). Measured in deionized water at 25 degrees C.",
+      "_note": "Synthetic. True kLa generated from Van't Riet with C=0.026, alpha=0.40, beta=0.50 (Van't Riet 1979 coalescing water). Gaussian noise +/-5% simulates DO probe measurement variability."
+    },
+    {
+      "run_id": "WATERRUN-006",
+      "vessel_id": "INHOUSE_SS_2000",
+      "agitation_rpm": 55,
+      "aeration_vvm": 0.06,
+      "P_V_W_m3": 73.1,
+      "vs_m_s": 3e-05,
+      "kLa_measured_per_h": 2.709,
+      "measurement_method": "Dynamic degassing and re-aeration (DO probe response). Measured in deionized water at 25 degrees C.",
+      "_note": "Synthetic. True kLa generated from Van't Riet with C=0.026, alpha=0.40, beta=0.50 (Van't Riet 1979 coalescing water). Gaussian noise +/-5% simulates DO probe measurement variability."
+    },
+    {
+      "run_id": "WATERRUN-007",
+      "vessel_id": "INHOUSE_SS_2000",
+      "agitation_rpm": 70,
+      "aeration_vvm": 0.02,
+      "P_V_W_m3": 150.6,
+      "vs_m_s": 1e-05,
+      "kLa_measured_per_h": 1.884,
+      "measurement_method": "Dynamic degassing and re-aeration (DO probe response). Measured in deionized water at 25 degrees C.",
+      "_note": "Synthetic. True kLa generated from Van't Riet with C=0.026, alpha=0.40, beta=0.50 (Van't Riet 1979 coalescing water). Gaussian noise +/-5% simulates DO probe measurement variability."
+    },
+    {
+      "run_id": "WATERRUN-008",
+      "vessel_id": "INHOUSE_SS_2000",
+      "agitation_rpm": 70,
+      "aeration_vvm": 0.04,
+      "P_V_W_m3": 150.6,
+      "vs_m_s": 2e-05,
+      "kLa_measured_per_h": 2.777,
+      "measurement_method": "Dynamic degassing and re-aeration (DO probe response). Measured in deionized water at 25 degrees C.",
+      "_note": "Synthetic. True kLa generated from Van't Riet with C=0.026, alpha=0.40, beta=0.50 (Van't Riet 1979 coalescing water). Gaussian noise +/-5% simulates DO probe measurement variability."
+    },
+    {
+      "run_id": "WATERRUN-009",
+      "vessel_id": "INHOUSE_SS_2000",
+      "agitation_rpm": 70,
+      "aeration_vvm": 0.06,
+      "P_V_W_m3": 150.6,
+      "vs_m_s": 3e-05,
+      "kLa_measured_per_h": 3.637,
+      "measurement_method": "Dynamic degassing and re-aeration (DO probe response). Measured in deionized water at 25 degrees C.",
+      "_note": "Synthetic. True kLa generated from Van't Riet with C=0.026, alpha=0.40, beta=0.50 (Van't Riet 1979 coalescing water). Gaussian noise +/-5% simulates DO probe measurement variability."
+    },
+    {
+      "run_id": "WATERRUN-010",
+      "vessel_id": "INHOUSE_SS_2000",
+      "agitation_rpm": 90,
+      "aeration_vvm": 0.02,
+      "P_V_W_m3": 320.2,
+      "vs_m_s": 1e-05,
+      "kLa_measured_per_h": 2.874,
+      "measurement_method": "Dynamic degassing and re-aeration (DO probe response). Measured in deionized water at 25 degrees C.",
+      "_note": "Synthetic. True kLa generated from Van't Riet with C=0.026, alpha=0.40, beta=0.50 (Van't Riet 1979 coalescing water). Gaussian noise +/-5% simulates DO probe measurement variability."
+    },
+    {
+      "run_id": "WATERRUN-011",
+      "vessel_id": "INHOUSE_SS_2000",
+      "agitation_rpm": 90,
+      "aeration_vvm": 0.04,
+      "P_V_W_m3": 320.2,
+      "vs_m_s": 2e-05,
+      "kLa_measured_per_h": 3.473,
+      "measurement_method": "Dynamic degassing and re-aeration (DO probe response). Measured in deionized water at 25 degrees C.",
+      "_note": "Synthetic. True kLa generated from Van't Riet with C=0.026, alpha=0.40, beta=0.50 (Van't Riet 1979 coalescing water). Gaussian noise +/-5% simulates DO probe measurement variability."
+    },
+    {
+      "run_id": "WATERRUN-012",
+      "vessel_id": "INHOUSE_SS_2000",
+      "agitation_rpm": 90,
+      "aeration_vvm": 0.06,
+      "P_V_W_m3": 320.2,
+      "vs_m_s": 3e-05,
+      "kLa_measured_per_h": 4.712,
+      "measurement_method": "Dynamic degassing and re-aeration (DO probe response). Measured in deionized water at 25 degrees C.",
+      "_note": "Synthetic. True kLa generated from Van't Riet with C=0.026, alpha=0.40, beta=0.50 (Van't Riet 1979 coalescing water). Gaussian noise +/-5% simulates DO probe measurement variability."
+    },
+    {
+      "run_id": "WATERRUN-013",
+      "vessel_id": "INHOUSE_SS_2000",
+      "agitation_rpm": 110,
+      "aeration_vvm": 0.02,
+      "P_V_W_m3": 584.5,
+      "vs_m_s": 1e-05,
+      "kLa_measured_per_h": 3.89,
+      "measurement_method": "Dynamic degassing and re-aeration (DO probe response). Measured in deionized water at 25 degrees C.",
+      "_note": "Synthetic. True kLa generated from Van't Riet with C=0.026, alpha=0.40, beta=0.50 (Van't Riet 1979 coalescing water). Gaussian noise +/-5% simulates DO probe measurement variability."
+    },
+    {
+      "run_id": "WATERRUN-014",
+      "vessel_id": "INHOUSE_SS_2000",
+      "agitation_rpm": 110,
+      "aeration_vvm": 0.04,
+      "P_V_W_m3": 584.5,
+      "vs_m_s": 2e-05,
+      "kLa_measured_per_h": 5.006,
+      "measurement_method": "Dynamic degassing and re-aeration (DO probe response). Measured in deionized water at 25 degrees C.",
+      "_note": "Synthetic. True kLa generated from Van't Riet with C=0.026, alpha=0.40, beta=0.50 (Van't Riet 1979 coalescing water). Gaussian noise +/-5% simulates DO probe measurement variability."
+    },
+    {
+      "run_id": "WATERRUN-015",
+      "vessel_id": "INHOUSE_SS_2000",
+      "agitation_rpm": 110,
+      "aeration_vvm": 0.06,
+      "P_V_W_m3": 584.5,
+      "vs_m_s": 3e-05,
+      "kLa_measured_per_h": 6.254,
+      "measurement_method": "Dynamic degassing and re-aeration (DO probe response). Measured in deionized water at 25 degrees C.",
+      "_note": "Synthetic. True kLa generated from Van't Riet with C=0.026, alpha=0.40, beta=0.50 (Van't Riet 1979 coalescing water). Gaussian noise +/-5% simulates DO probe measurement variability."
+    },
+    {
+      "run_id": "WATERRUN-016",
+      "vessel_id": "INHOUSE_SS_2000",
+      "agitation_rpm": 130,
+      "aeration_vvm": 0.02,
+      "P_V_W_m3": 964.9,
+      "vs_m_s": 1e-05,
+      "kLa_measured_per_h": 4.574,
+      "measurement_method": "Dynamic degassing and re-aeration (DO probe response). Measured in deionized water at 25 degrees C.",
+      "_note": "Synthetic. True kLa generated from Van't Riet with C=0.026, alpha=0.40, beta=0.50 (Van't Riet 1979 coalescing water). Gaussian noise +/-5% simulates DO probe measurement variability."
+    },
+    {
+      "run_id": "WATERRUN-017",
+      "vessel_id": "INHOUSE_SS_2000",
+      "agitation_rpm": 130,
+      "aeration_vvm": 0.04,
+      "P_V_W_m3": 964.9,
+      "vs_m_s": 2e-05,
+      "kLa_measured_per_h": 5.416,
+      "measurement_method": "Dynamic degassing and re-aeration (DO probe response). Measured in deionized water at 25 degrees C.",
+      "_note": "Synthetic. True kLa generated from Van't Riet with C=0.026, alpha=0.40, beta=0.50 (Van't Riet 1979 coalescing water). Gaussian noise +/-5% simulates DO probe measurement variability."
+    },
+    {
+      "run_id": "WATERRUN-018",
+      "vessel_id": "INHOUSE_SS_2000",
+      "agitation_rpm": 130,
+      "aeration_vvm": 0.06,
+      "P_V_W_m3": 964.9,
+      "vs_m_s": 3e-05,
+      "kLa_measured_per_h": 7.296,
+      "measurement_method": "Dynamic degassing and re-aeration (DO probe response). Measured in deionized water at 25 degrees C.",
+      "_note": "Synthetic. True kLa generated from Van't Riet with C=0.026, alpha=0.40, beta=0.50 (Van't Riet 1979 coalescing water). Gaussian noise +/-5% simulates DO probe measurement variability."
+    }
+  ]
+}
