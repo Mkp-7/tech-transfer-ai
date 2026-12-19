@@ -1,0 +1,110 @@
+{
+  "_comment": "Maps FDA 21 CFR clause prefixes to Tech Transfer AI unit ops and deviation categories.",
+  "_format": "Key is a CFR prefix (matched with startswith). Value has unit_ops list and category.",
+
+  "21 CFR 211.63": {
+    "unit_ops": ["bioreactor", "tff", "chromatography", "viral_inactivation"],
+    "category": "equipment_qualification",
+    "theme": "Equipment design, size, location"
+  },
+  "21 CFR 211.65": {
+    "unit_ops": ["bioreactor", "tff", "chromatography"],
+    "category": "equipment_qualification",
+    "theme": "Equipment construction materials"
+  },
+  "21 CFR 211.67": {
+    "unit_ops": ["bioreactor", "tff", "chromatography", "viral_inactivation"],
+    "category": "cleaning_validation",
+    "theme": "Equipment cleaning and maintenance"
+  },
+  "21 CFR 211.68": {
+    "unit_ops": ["bioreactor", "tff", "chromatography", "viral_inactivation"],
+    "category": "data_integrity",
+    "theme": "Automatic, mechanical, electronic equipment"
+  },
+  "21 CFR 211.100": {
+    "unit_ops": ["bioreactor", "tff", "chromatography", "viral_inactivation"],
+    "category": "process_controls",
+    "theme": "Written procedures and deviations"
+  },
+  "21 CFR 211.103": {
+    "unit_ops": ["bioreactor"],
+    "category": "process_controls",
+    "theme": "Calculation of yield"
+  },
+  "21 CFR 211.110": {
+    "unit_ops": ["bioreactor", "tff", "chromatography"],
+    "category": "process_controls",
+    "theme": "Sampling and testing of in-process materials"
+  },
+  "21 CFR 211.113": {
+    "unit_ops": ["tff", "viral_inactivation"],
+    "category": "sterility_aseptic",
+    "theme": "Control of microbiological contamination"
+  },
+  "21 CFR 211.115": {
+    "unit_ops": ["bioreactor", "tff", "chromatography"],
+    "category": "process_controls",
+    "theme": "Reprocessing"
+  },
+  "21 CFR 211.160": {
+    "unit_ops": ["bioreactor", "tff", "chromatography", "viral_inactivation"],
+    "category": "analytical_testing",
+    "theme": "Laboratory controls - general requirements"
+  },
+  "21 CFR 211.165": {
+    "unit_ops": ["bioreactor", "tff", "chromatography"],
+    "category": "analytical_testing",
+    "theme": "Testing and release for distribution"
+  },
+  "21 CFR 211.168": {
+    "unit_ops": ["tff", "chromatography"],
+    "category": "analytical_testing",
+    "theme": "Stability testing"
+  },
+  "21 CFR 211.192": {
+    "unit_ops": ["bioreactor", "tff", "chromatography", "viral_inactivation"],
+    "category": "investigations",
+    "theme": "Production record review and investigations"
+  },
+  "21 CFR 211.194": {
+    "unit_ops": ["bioreactor", "tff", "chromatography", "viral_inactivation"],
+    "category": "data_integrity",
+    "theme": "Laboratory records"
+  },
+  "21 CFR 211.68": {
+    "unit_ops": ["bioreactor", "tff", "chromatography", "viral_inactivation"],
+    "category": "data_integrity",
+    "theme": "Computerized systems / 21 CFR Part 11"
+  },
+  "21 CFR 600.11": {
+    "unit_ops": ["bioreactor", "viral_inactivation"],
+    "category": "biologics_facility",
+    "theme": "Physical establishment, equipment, animals"
+  },
+  "21 CFR 601.12": {
+    "unit_ops": ["bioreactor", "tff", "chromatography", "viral_inactivation"],
+    "category": "biologics_facility",
+    "theme": "BLA changes requiring FDA submission"
+  },
+  "21 CFR 606.60": {
+    "unit_ops": ["bioreactor"],
+    "category": "equipment_qualification",
+    "theme": "Equipment calibration and standardization"
+  },
+  "21 CFR 606.100": {
+    "unit_ops": ["bioreactor", "tff", "chromatography", "viral_inactivation"],
+    "category": "process_controls",
+    "theme": "Manufacturing procedures and SOPs"
+  },
+  "21 CFR 606.160": {
+    "unit_ops": ["bioreactor", "tff", "chromatography", "viral_inactivation"],
+    "category": "data_integrity",
+    "theme": "Records and batch records"
+  },
+  "21 CFR 610.47": {
+    "unit_ops": ["bioreactor"],
+    "category": "biologics_release",
+    "theme": "Transfusion-transmitted infection lookback"
+  }
+}
